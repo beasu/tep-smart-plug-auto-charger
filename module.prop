@@ -1,0 +1,6 @@
+id=auto_charger_ble_5859
+name=Auto Charger (TEP 智能插座 BLE 自动充电)
+version=v1.4.0
+versionCode=140
+author=beasu
+description=Battery-threshold auto charging with GUI settings for TEP smart socket (SZCJ01, mini-program ID 5859) via BLE 0x3007 mode frames.

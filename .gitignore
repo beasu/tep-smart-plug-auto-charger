@@ -1,0 +1,14 @@
+# Build intermediates
+/build/
+*.idsig
+
+# Auto-generated signing key (build.sh recreates it automatically)
+/app/debug.keystore
+
+# Local / editor files
+.DS_Store
+*.swp
+*.tmp
+
+# Legacy build artifact
+/classes.dex

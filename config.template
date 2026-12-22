@@ -1,0 +1,40 @@
+# Auto Charger config - copied to /data/adb/auto_charger.conf on first run
+# Device: TEP 智能插座 / 万物亿联"时控开关" (model SZCJ01, product type 4951, encode 41)
+
+ENABLE=true
+
+# ============ Battery policy ============
+# ON when battery <= LOW_THRESHOLD (%) and (IGNORE_WHEN_PLUGGED=true means not plugged in)
+LOW_THRESHOLD=20
+# OFF when battery >= HIGH_THRESHOLD (%) and AUTO_OFF=true
+HIGH_THRESHOLD=90
+AUTO_OFF=true
+# Do not send ON if a charger is already plugged into the phone
+IGNORE_WHEN_PLUGGED=true
+# Also treat as "charged" when plugged in and battery >= CHARGED_PLUGGED_THRESHOLD (%)
+CHARGED_PLUGGED_THRESHOLD=95
+# Battery readout source: auto | sysfs | dumpsys
+BATTERY_SOURCE=auto
+# Polling interval (seconds) and minimum interval between two BLE actions (seconds)
+CHECK_INTERVAL=60
+MIN_ACTION_INTERVAL=300
+
+# ============ Device matching ============
+# Mini-program display IDs (4 digits, comma-separated), e.g. 5859.
+# Uses the exact mini-program algorithm: parseInt("0x" + advMac.slice(-4)) -> decimal string -> last 4 digits.
+# Takes priority over MAC_SUFFIXES and MATCH_ANY_SOCKET. Leave empty to use the options below.
+DEVICE_IDS=5859
+# Fallback when DEVICE_IDS is empty: match ANY TEP / WanWuYiLian "时控开关" (encode 41).
+MATCH_ANY_SOCKET=false
+# Fallback when DEVICE_IDS is empty and MATCH_ANY_SOCKET=false: comma-separated MAC suffixes.
+MAC_SUFFIXES=
+# Optional direct-connect MAC (e.g. 03:65:EC:FE:43:6A). Empty = use cached MAC from last
+# successful scan; set NONE to always scan only. Direct connect works even if the socket
+# is not advertising at the moment.
+DIRECT_MAC=
+# Broadcast product type to verify (4951 = 插座/时控开关)
+PRODUCT_TYPE=4951
+# Relay channel index, 0 = first socket (0-based)
+SWITCH_INDEX=0
+# Hard timeout for each companion APK BLE attempt (seconds)
+BLE_TIMEOUT=40
