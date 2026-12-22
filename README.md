@@ -118,6 +118,8 @@ BLE 服务 UUID 中包含 `9AF4`；写特征取 `write` 属性（最后一个匹
 
 > 卸载时配置会保留在 `/data/user/0/com.autocharger.ble/files/settings.conf`。
 
+**在线更新**：`module.prop` 中已配置 `updateJson`，Magisk 会定期检查 [update.json](update.json)，有新版本时可在 Magisk 的模块页面直接点「更新」安装，无需手动刷 zip。更新记录见 [CHANGELOG.md](CHANGELOG.md)。
+
 ---
 
 ## 使用
@@ -201,8 +203,10 @@ bash build.sh
 ```
 .
 ├── README.md
+├── CHANGELOG.md         # 更新日志
 ├── LICENSE
-├── module.prop          # Magisk 模块元数据
+├── module.prop          # Magisk 模块元数据（含在线更新地址）
+├── update.json          # Magisk 在线更新清单
 ├── config.template      # 默认配置模板
 ├── install.sh           # Magisk 安装脚本
 ├── uninstall.sh         # 卸载脚本
